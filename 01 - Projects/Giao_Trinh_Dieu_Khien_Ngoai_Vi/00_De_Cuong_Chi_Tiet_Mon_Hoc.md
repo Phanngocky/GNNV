@@ -68,7 +68,7 @@ Học phần được tổ chức giảng dạy trong **15 tuần: 1 buổi/tu�
 
 | Tuần | Nội dung chi tiết (Ánh xạ 12 Chương Giáo trình STM32F407 / ARM) | Số tiết (LT-BT-TH-PBL) | Hoạt động thực hành & Đo kiểm | CLO |
 | :---: | :--- | :---: | :--- | :---: |
-| **1** | **Chương 1:** Tổng quan hệ thống nhúng & Dự án trục Smart Home (Cortex-M4 168 MHz, RCC, GPIO Push-Pull/Open-Drain, mạch LED/nút, IDR/BSRR, Flash ART, Code 1.1–1.5) | `2-0-1-0` | Lab 01: Lắp mạch Gas/Nhiệt/LED, đo độ trễ $\Delta t$ bằng Oscilloscope | CLO1, CLO2 |
+| **1** | **Chương 1:** Tổng quan hệ thống (Cortex-M4 168 MHz, RCC, GPIO Push-Pull/Open-Drain, mạch LED/nút, IDR/BSRR, Flash ART, Code 1.1–1.5) | `2-0-1-0` | Lab 01: Lắp mạch Gas/Nhiệt/LED, đo độ trễ $\Delta t$ bằng Oscilloscope | CLO1, CLO2 |
 | **2** | **Chương 2:** Truyền thông nối tiếp UART nâng cao & Giao tiếp PC (NRZ 8N1, Oversampling 16x, `USART_BRR` APB1 42 MHz, cờ lỗi PE/FE/NE/ORE, TTL/RS-232/RS-485, Ex 2.1–2.5) | `1-1-1-0` | Lab 02: Command Parser `USART2`, giải mã khung UART bằng PulseView | CLO1, CLO3 |
 | **3** | **Chương 3:** Quản lý thời gian không chặn & Đo tín hiệu tương tự ADC (SAR ADC 12-bit, LM35, MQ-2, lọc RC Anti-aliasing, Moving Average N=8, `HAL_GetTick()`, Buzzer Ex 3.1–3.5) | `1-1-1-0` | Lab 03: Lọc RC + lọc số ADC1, đo sóng trước/sau lọc RC | CLO1, CLO2, CLO3 |
 | **4** | **Chương 4:** Máy trạng thái hữu hạn (FSM), Bàn phím ma trận $4\times 4$ & RTC (Moore/Mealy, quét ma trận `PE7..PE14`, chống Ghosting, LSE 32.768 kHz, BCD, `VBAT`, Ex 4.1–4.4) | `1-1-1-0` | Lab 04: FSM 4 trạng thái PIN + RTC Timestamp, bắt xung quét phím | CLO1, CLO2, CLO3 |

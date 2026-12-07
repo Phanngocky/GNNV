@@ -1,4 +1,4 @@
-# CHƯƠNG 1: TỔNG QUAN HỆ THỐNG NHÚNG VÀ HỆ THỐNG BÁO ĐỘNG NHÀ THÔNG MINH ĐẦU TIÊN TRÊN STM32F407
+# CHƯƠNG 1: TỔNG QUAN HỆ THỐNG
 *(Biên soạn dựa trên Chapter 1: Introduction to Embedded Systems - Arm Education Textbook, hiệu chỉnh chuyên sâu cho STM32F407)*
 
 ---

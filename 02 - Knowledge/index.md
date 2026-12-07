@@ -26,7 +26,7 @@ Chào mừng bạn đến với Second Brain - Hệ thống Quản trị Tri th�
 - [[bo-slide-12-chuong-pptx]] - Bộ 12 Slide bài giảng PowerPoint (.pptx) chuẩn Kỹ thuật Hiện đại (ARM/STM32F407)
 
 ## 4. 12 Chương Giáo Trình Chuẩn Hóa Theo Sách ARM (Target: STM32F407)
-- [[chuong-01-tong-quan-he-thong-nhung-smart-home]] - Chương 1: Tổng quan Hệ thống Nhúng & Ứng dụng Báo động Đầu tiên
+- [[chuong-01-tong-quan-he-thong-nhung-smart-home]] - Chương 1: Tổng quan hệ thống
 - [[chuong-02-truyen-thong-noi-tiep-uart]] - Chương 2: Cơ sở Truyền thông Nối tiếp và Giao tiếp Máy tính (UART)
 - [[chuong-03-quan-ly-thoi-gian-va-tin-hieu-adc]] - Chương 3: Quản lý Thời gian và Đo lường Tín hiệu Tương tự (ADC)
 - [[chuong-04-may-trang-thai-fsm-va-rtc]] - Chương 4: Máy Trạng thái Hữu hạn (FSM) và Đồng hồ Thời gian thực (RTC)
