@@ -41,3 +41,7 @@
 - Thiết kế template trình chiếu 16:9 phong cách Kỹ thuật Hiện đại (Nền sáng, Xanh navy ARM/STM32 & Cam nhấn)
 - Vẽ 12 biểu đồ kỹ thuật độ phân giải cao (220 DPI): Cây Clock RCC & ART, Khung UART 8N1, Lọc nhiễu ADC Moving Average, FSM An ninh, Kiến trúc 4 tầng & RAM Map, Giản đồ 1-Wire & I2C, Cắt ngắt NVIC, Dạng sóng PWM RGB & Lọc RC Audio 100 kHz, Phân vùng FAT32 & FatFS, Duty Cycling BLE & Kênh 2.4 GHz, Bắt tay TCP/HTTP, Power Budget 3 tầng Capstone
 - Xuất hoàn chỉnh 12 tệp PowerPoint (106 slide) vào thư mục `01 - Projects/Giao_Trinh_Dieu_Khien_Ngoai_Vi/Slides_Bai_Giang/`, kiểm tra trực quan qua PowerPoint export PNG và đồng bộ lên GitHub
+
+## [2026-12-07] edit | Hiệu chỉnh Đề cương chính thức 5505405 (.docx & .md) và Xuất trọn bộ Slide PDF
+- Hiệu chỉnh trực tiếp file Word mẫu ĐH SPKT-ĐHĐN (`5505405 LT Điều khiển thiết bị ngoại vi.docx`): điền mã HP 5505405, chuẩn hóa tên "Kỹ thuật điều khiển thiết bị ngoại vi", cân đối đủ 45 tiết cho 3 TC (20 LT + 8 BT + 11 TH + 6 PBL, 90 TH), sửa lỗi đảo ngược CLO3/CLO4 trên bảng PLO, lập lịch trình 15 tuần khớp 12 chương STM32F407 / ARM Education, sửa các lỗi chính tả và đồng bộ `00_De_Cuong_Chi_Tiet_Mon_Hoc.md`
+- Xuất toàn bộ 12 bộ slide PPTX sang 12 tệp PDF độc lập và 1 tệp tổng hợp 106 trang có Bookmark theo từng chương tại `Slides_Bai_Giang/PDF/`

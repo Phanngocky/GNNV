@@ -1,99 +1,109 @@
 # ĐỀ CƯƠNG CHI TIẾT HỌC PHẦN: KỸ THUẬT ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI
-### (MICROCONTROLLER PERIPHERAL INTERFACING & SYSTEM DESIGN)
-**Chuyên ngành đào tạo:** Kỹ thuật Điện tử / Kỹ thuật Điện tử - Viễn thông / Kỹ thuật Cơ điện tử / Tự động hóa  
-**Trình độ đào tạo:** Đại học chính quy  
-**Vị trí học phần:** Học phần chuyên ngành cốt lõi, **học ngay sau học phần Vi điều khiển cơ bản (STM32F407 nền tảng - đã học đến phần UART cơ bản)**.  
-**Phần cứng mục tiêu:** Vi điều khiển 32-bit ARM Cortex-M4 (**STM32F407VGT6 / STM32F407VET6** @ 168 MHz)  
-**Tài liệu tham chiếu chuẩn:** *A Beginner's Guide to Designing Embedded System Applications on Arm Cortex-M Microcontrollers* (Arm Education Program, 12 Chapters)  
-**Thời lượng:** 3 tín chỉ (45 giờ tiếp xúc trực tiếp = 15 buổi $\times$ 3 giờ/buổi theo mô hình Lớp học tích hợp Studio Lý thuyết - Thực hành)  
+### *(Mẫu rà soát CTĐT 2026 — Đại học Đà Nẵng — Trường Đại học Sư phạm Kỹ thuật — Khoa Điện - Điện tử — Bộ môn Điện tử Viễn thông)*
 
 ---
 
-## I. MỤC TIÊU VÀ SỨ MỆNH CỦA HỌC PHẦN
+## I. THÔNG TIN CHUNG VỀ HỌC PHẦN
 
-### 1. Phân định ranh giới đào tạo (Curriculum Boundary)
-- **Học phần Tiên quyết (Đã hoàn thành trước khi vào môn này):**
-  - Sinh viên đã nắm được kiến trúc vi điều khiển STM32F407: Lõi ARM Cortex-M4, các khối nhớ Flash/SRAM, hệ thống cấp xung nhịp RCC cơ bản.
-  - Đã làm chủ cổng vào/ra GPIO cơ bản (nhấp nháy LED, đọc nút bấm đơn).
-  - Đã biết cấu hình Timer cơ bản để tạo trễ và đo thời gian.
-  - Đã thực hành truyền thông nối tiếp UART cơ bản (truyền/nhận ký tự và chuỗi đơn giản với máy tính PC).
-- **Học phần "Kỹ thuật điều khiển thiết bị ngoại vi" (Học phần hiện tại):**
-  - **Mục tiêu tối thượng:** Đưa sinh viên bước vào **thế giới ngoại vi thực tế xung quanh** để tự tay phân tích, thiết kế mạch, lập trình điều khiển và đo kiểm tín hiệu nhằm **xây dựng một hệ thống nhúng hoàn chỉnh**.
-  - **Phương pháp luận:** Đi từ **Cơ sở lý thuyết & Mạch điện tử nguyên lý (Schematic) $\rightarrow$ Phân tích thanh ghi & Cấu hình phần cứng STM32F407 $\rightarrow$ Thực hành vận dụng trên mã nguồn chuẩn mực $\rightarrow$ Đo kiểm bắt dạng sóng thực tế trên Logic Analyzer / Oscilloscope**.
-  - **Dự án trục xuyên suốt:** Bám sát mô hình **Hệ thống Báo động & Giám sát Nhà Thông minh (Smart Home System)** qua 12 chương của tài liệu ARM Education, nâng cấp và tích hợp toàn diện trên STM32F407.
-
----
-
-## II. CHUẨN ĐẦU RA HỌC PHẦN (COURSE LEARNING OUTCOMES - CLOs)
-
-| Mã CLO | Mô tả Chuẩn đầu ra (Theo thang đo Bloom & Chuẩn CDIO/ABET) | Mức Bloom | Chuẩn CDIO |
-| :--- | :--- | :---: | :---: |
-| **CLO 1** | Phân tích được các chuẩn giao tiếp vi mạch và ngoại vi công nghiệp: **UART, $I^2C$, SPI, 1-Wire**; giải thích được cơ chế vật lý, giản đồ thời gian micro-giây và giao thức truyền nhận. | C4 (Phân tích) | 1.2, 1.3 |
-| **CLO 2** | Tính toán và thiết kế được sơ đồ mạch nguyên lý (Schematic) ghép nối ngoại vi: Điện trở hạn dòng, mạch đệm transistor, cách ly quang Optocoupler, diode dập xung ngược cuộn cảm ($V = -L \frac{di}{dt}$), mạch lọc RC chống rung/lọc âm thanh, và điện trở kéo lên ($R_p$). | C4 (Phân tích) | 2.1, 3.1 |
-| **CLO 3** | Lập trình thành thạo khối ADC đa kênh kết hợp kỹ thuật quản lý thời gian không chặn (Non-blocking Superloop) để thu thập dữ liệu từ cảm biến tương tự (Nhiệt độ LM35, Biến trở, Khí gas MQ-2, Quang trở LDR) và cảm biến kỹ thuật số 1-Wire (DS18B20). | C3 (Áp dụng) | 2.1, 3.2 |
-| **CLO 4** | Ứng dụng mô hình Máy trạng thái hữu hạn (FSM) và khối thời gian thực RTC để xây dựng giao diện người - máy (HMI) tin cậy với bàn phím ma trận $4\times 4$ và màn hình ký tự/đồ họa (LCD 16x2, OLED SSD1306). | C4 (Phân tích) | 2.2, 3.2 |
-| **CLO 5** | Làm chủ khối ngắt lồng nhau NVIC, ngắt ngoài EXTI và bộ định thời Timer/PWM để điều khiển cơ cấu chấp hành công suất: Cầu 2 Relay đảo chiều động cơ DC, điều chế độ sáng/màu sắc LED RGB, và phát âm thanh thoại cảnh báo từ Flash. | C4 (Phân tích) | 2.2, 3.3 |
-| **CLO 6** | Tích hợp thành công các phân hệ ngoại vi nâng cao: Hệ thống lưu trữ tệp tin trên Thẻ nhớ SD (FatFS), truyền thông không dây Bluetooth Low Energy (BLE) với Smartphone, và Máy chủ Web nhúng (Embedded Web Server) qua Wi-Fi ESP8266. | C5 (Đánh giá) | 2.3, 3.2 |
-| **CLO 7** | Thiết kế, chế tạo, đo kiểm và bảo vệ thành công một sản phẩm nhúng điều khiển ngoại vi tổng hợp hoàn chỉnh (Capstone Project) theo nhóm, lập hồ sơ kỹ thuật chuẩn mực. | C6 (Sáng tạo) | 4.3, 4.4, 4.5 |
+| Mục | Thông tin chi tiết |
+| :--- | :--- |
+| **1. Mã học phần** | **`5505405`** |
+| **Tên học phần (Tiếng Việt)** | **Kỹ thuật điều khiển thiết bị ngoại vi** |
+| **Tên học phần (Tiếng Anh)** | *Peripheral Device Control* |
+| **2. Số tín chỉ** | **3 tín chỉ** |
+| **3. Phân bố thời gian** | **Tổng 45 tiết trên lớp** (`20 LT + 8 BT/Thảo luận + 11 Thực hành/Thí nghiệm + 6 Đồ án PBL`) và **90 tiết Tự học** |
+| **4. Đơn vị phụ trách** | Bộ môn **Điện tử Viễn thông** — Khoa **Điện - Điện tử** |
+| **5. Điều kiện tham gia** | - **Học phần tiên quyết:** Thực hành Vi điều khiển và Ứng dụng *(STM32F407 nền tảng đến UART cơ bản)*<br>- **Học phần học trước:** Kỹ thuật xung số |
+| **6. Thuộc khối kiến thức** | Kiến thức Cơ sở ngành / Chuyên ngành |
+| **7. Hình thức giảng dạy** | Trực tiếp kết hợp trực tuyến (Mô hình lớp học tích hợp Studio) |
+| **Phần cứng mục tiêu** | Vi điều khiển 32-bit ARM Cortex-M4F (**STM32F407VGT6 / STM32F407VET6** @ 168 MHz) |
 
 ---
 
-## III. MA TRẬN 12 CHƯƠNG GIÁO TRÌNH CHUẨN HÓA TRÊN STM32F407
+## II. MÔ TẢ TÓM TẮT HỌC PHẦN (MỤC 8)
 
-```mermaid
-flowchart TD
-    subgraph Foundation["PHẦN 1: CẦU NỐI & CHUẨN HÓA HỆ THỐNG TRỤC"]
-        C1["Chương 1: Tổng quan Hệ thống Nhúng & Ứng dụng Báo động Đầu tiên trên STM32F407"]
-        C2["Chương 2: Cơ sở Truyền thông Nối tiếp UART Nâng cao & Giao tiếp Máy tính PC"]
-    end
+Học phần **Kỹ thuật điều khiển thiết bị ngoại vi** cung cấp cho sinh viên nền tảng lý thuyết chuyên sâu và kỹ năng thực hành thiết kế, ghép nối và lập trình điều khiển hệ thống thiết bị ngoại vi hoàn chỉnh trên nền vi điều khiển 32-bit ARM Cortex-M4 (**STM32F407**). Học phần kế thừa trực tiếp từ môn Vi điều khiển cơ bản (đã học kiến trúc lõi, GPIO, Timer và UART cơ bản), đưa người học đi từ cơ sở lý thuyết mạch điện tử đến lập trình vận dụng và đo kiểm dạng sóng thực tế.
 
-    subgraph Sensors_HMI["PHẦN 2: NGOẠI VI THU THẬP TÍN HIỆU, HMI & KIẾN TRÚC PHẦN MỀM"]
-        C3["Chương 3: Quản lý Thời gian Không chặn & Đo Tín hiệu Tương tự ADC"]
-        C4["Chương 4: Máy Trạng thái Hữu hạn (FSM), Bàn phím Ma trận & RTC"]
-        C5["Chương 5: Mô-đun hóa Mã nguồn Phần mềm Hệ thống Nhúng Chuẩn Công nghiệp"]
-    end
+Nội dung học phần được xây dựng xuyên suốt theo dự án trục **Hệ thống Nhà Thông minh (Smart Home System)** bám sát chuẩn đào tạo ARM Education gồm **12 chương**: GPIO nâng cao và bộ tăng tốc Flash ART; truyền thông UART nâng cao (TTL/RS-232/RS-485); chuyển đổi tương tự – số ADC 12-bit, lọc số và quản lý thời gian không chặn; máy trạng thái hữu hạn (FSM), bàn phím ma trận $4\times 4$ và đồng hồ thời gian thực (RTC); mô-đun hóa phần mềm nhúng chuẩn MISRA-C.
 
-    subgraph Buses_Actuators["PHẦN 3: CÁC CHUẨN BUS VI MẠCH (I2C, 1-WIRE, SPI) & ĐIỀU KHIỂN CHẤP HÀNH"]
-        C6["Chương 6: Màn hình LCD và Truyền thông Vi mạch: I2C, 1-Wire (DS18B20) & SPI"]
-        C7["Chương 7: Điều khiển Động cơ DC bằng Relay và Cơ chế Ngắt Thời gian thực EXTI"]
-        C8["Chương 8: Timer Nâng cao, Băm xung PWM, Hồi tiếp Âm & Phát Âm thanh Thoại"]
-    end
+Sinh viên làm chủ toàn diện các chuẩn bus giao tiếp vi mạch và cơ cấu chấp hành thực tế: hiển thị LCD 16×2 qua bus song song và $I^2C$ (PCF8574), chuẩn **1-Wire** với cảm biến nhiệt độ số chính xác cao **DS18B20**, chuẩn **SPI** tốc độ cao với màn hình đồ họa OLED SSD1306; điều khiển động cơ DC đảo chiều qua cầu 2 Relay cách ly quang và ngắt lồng nhau NVIC/EXTI; Timer nâng cao, băm xung PWM đổi màu LED RGB, vòng điều khiển kín hồi tiếp âm theo quang trở LDR và phát âm thanh thoại PCM qua mạch lọc thông thấp RC.
 
-    subgraph Advanced_IoT["PHẦN 4: NGOẠI VI LƯU TRỮ LỚN, KHÔNG DÂY, MẠNG IOT & DỰ ÁN CAPSTONE"]
-        C9["Chương 9: Lưu trữ Tệp tin trên Thẻ nhớ SD (FatFS) & Quản lý Kho Mã nguồn Git"]
-        C10["Chương 10: Truyền thông Không dây Bluetooth Low Energy (BLE) với Smartphone"]
-        C11["Chương 11: Máy chủ Web Nhúng (Embedded Web Server) qua Kết nối Wi-Fi"]
-        C12["Chương 12: Hướng dẫn Thiết kế và Hiện thực hóa Dự án Hệ thống Nhúng Hoàn chỉnh"]
-    end
-
-    Foundation --> Sensors_HMI
-    Sensors_HMI --> Buses_Actuators
-    Buses_Actuators --> Advanced_IoT
-```
+Ở phần nâng cao, học phần trang bị kỹ thuật lưu trữ dữ liệu trên thẻ nhớ MicroSD bằng hệ thống tập tin **FatFS (FAT32)** kết hợp quản lý mã nguồn bằng **Git**; truyền thông không dây **Bluetooth Low Energy (BLE)** với Smartphone; xây dựng **Máy chủ Web nhúng (Embedded Web Server)** qua Wi-Fi **ESP8266**; và tích hợp toàn diện sản phẩm đồ án Capstone kèm kỹ năng đo kiểm bằng Logic Analyzer và Oscilloscope.
 
 ---
 
-## IV. BẢNG TÓM TẮT NỘI DUNG 12 CHƯƠNG CHI TIẾT
+## III. MỤC TIÊU HỌC PHẦN (MỤC 9)
 
-| Chương | Tên Chương | Trọng tâm Cơ sở Lý thuyết & Phần cứng Điện tử | Trọng tâm Thực hành & Ngoại vi STM32F407 |
-| :---: | :--- | :--- | :--- |
-| **01** | **Tổng quan Hệ thống Nhúng & Ứng dụng Báo động Đầu tiên** | - Khái quát hệ thống nhúng điều khiển ngoại vi.<br>- Kiến trúc Cortex-M4, Bus Matrix STM32F407 (AHB1/2, APB1/2).<br>- Tầng ngõ ra Push-Pull/Open-Drain; Tính trở hạn dòng LED. | - Thiết lập dự án trục Smart Home System.<br>- Đọc cảm biến gas (`PE2`), quá nhiệt (`PE3`), nút bấm (`PE4, PE5`).<br>- Chốt báo động (`PD12`), khóa an toàn (`PD15`) (Code 1.1 $\div$ 1.5). |
-| **02** | **Cơ sở Truyền thông Nối tiếp UART & Giao tiếp PC** | - Khung truyền UART, Baudrate thanh ghi `USART_BRR`.<br>- Chuẩn điện áp TTL 3.3V vs RS-232 (MAX3232) vs RS-485 (SP3485).<br>- Phân tách hàm mô-đun chức năng, quản lý bộ đệm mảng. | - Giao tiếp PC qua `USART2` (`PA2, PA3`) tại 115200 bps.<br>- Gửi báo cáo trạng thái hệ thống, phân loại lệnh switch-case.<br>- Tắt báo động từ xa, cập nhật mã PIN qua UART (Ex 2.1 $\div$ 2.5). |
-| **03** | **Quản lý Thời gian Không chặn & Đo Tín hiệu Tương tự ADC** | - Nguyên lý SAR ADC 12-bit, $V_{REF+} = 3.3\text{V}$, sai số lượng tử hóa.<br>- Định lý lấy mẫu Nyquist; Mạch lọc thông thấp RC chống răng cưa.<br>- Nguyên lý Non-blocking Superloop loại bỏ delay chặn. | - Cấu hình `ADC1` đa kênh: Biến trở (`PA1`), LM35 (`PA2`), Gas (`PA3`).<br>- Thuật toán lọc trung bình số (Moving Average).<br>- Điều khiển còi Piezo Buzzer (`PD11`) theo ngưỡng (Ex 3.1 $\div$ 3.5). |
-| **04** | **Máy Trạng thái Hữu hạn (FSM), Bàn phím Ma trận & RTC** | - Lý thuyết Máy trạng thái Mealy/Moore, State Diagram.<br>- Nguyên lý quét hàng đọc cột ma trận phím $4\times 4$.<br>- Khối RTC thời gian thực nội (LSE 32.768kHz) & IC DS3231. | - Đấu nối bàn phím ma trận (`PE7..PE10` Hàng, `PE11..PE14` Cột).<br>- FSM phát hiện nhấn đúp phím Enter, giải mã mã PIN bảo mật.<br>- Báo cáo sự kiện kèm mốc thời gian RTC lên PC (Ex 4.1 $\div$ 4.4). |
-| **05** | **Mô-đun hóa Mã nguồn Phần mềm Nhúng Chuẩn Công nghiệp** | - Nguyên tắc công nghệ phần mềm nhúng: High Cohesion, Low Coupling.<br>- Phân chia cấu trúc tệp `.h`/`.c`, Header Guards chống đa khai báo.<br>- Quản lý an toàn phạm vi biến (`static`, `extern`). | - Tái cấu trúc mã nguồn toàn bộ hệ thống Smart Home thành các mô-đun: `inputs`, `outputs`, `alarm_system`, `pc_serial_com`, `matrix_keypad`, `rtc`.<br>- Tối ưu hóa hàm `main.c` đạt chuẩn MISRA-C. |
-| **06** | **Màn hình LCD & Truyền thông Vi mạch: I2C, 1-Wire & SPI** | - So sánh bus song song vs nối tiếp: UART vs I2C vs 1-Wire vs SPI.<br>- Chuẩn $I^2C$: Cực máng hở, điện trở kéo lên $R_p$, ACK/NACK, thoát kẹt bus.<br>- **Chuẩn 1-Wire:** Giản đồ thời gian $\mu s$, cảm biến DS18B20.<br>- Chuẩn SPI: 4 chế độ cực tính `CPOL`/`CPHA`, Frame Buffer đồ họa. | - Điều khiển LCD 16x2 qua GPIO 4-bit (`PD0..PD5`) (Ex 6.1, 6.2).<br>- Điều khiển LCD 16x2 qua `I2C1` (`PB6, PB7`) dùng PCF8574 (Ex 6.3).<br>- **Đọc cảm biến nhiệt độ 1-Wire DS18B20 trên chân `PB12`**.<br>- Điều khiển màn hình OLED SSD1306 qua `SPI1` (Ex 6.4, 6.5). |
-| **07** | **Điều khiển Động cơ DC bằng Relay & Cơ chế Ngắt Thời gian thực** | - Khối NVIC Cortex-M4, cơ chế tự động lưu 8 thanh ghi vào Stack.<br>- Ngắt ngoài EXTI (Bắt sườn lên/xuống), quy tắc biến `volatile`.<br>- Mạch cầu 2 Relay đảo chiều động cơ DC, Opto cách ly và Flyback diode. | - Ghép nối cảm biến chuyển động PIR (`PC4`) kích hoạt `EXTI4`.<br>- Lập trình chu trình mở/dừng/đóng cổng tự động qua 2 Relay (`PC8, PC9`).<br>- Ngắt khẩn cấp bảo vệ quá dòng động cơ (`PC5`) (Ex 7.1 $\div$ 7.4). |
-| **08** | **Timer Nâng cao, Băm xung PWM, Hồi tiếp Âm & Âm thanh** | - Khối Timer 16/32-bit (`PSC`, `ARR`, `CCR`), tính tần số $f_{PWM}$ và Duty ($D$).<br>- Cơ sở lý thuyết điều khiển hồi tiếp âm (Negative Feedback Closed-loop).<br>- Mạch lọc thông thấp RC tích phân xung PWM thành tín hiệu âm thanh thoại. | - Băm xung `TIM4` (`PD12, PD13, PD15`) đổi màu và độ sáng LED RGB.<br>- Tự động điều chỉnh độ sáng đèn theo quang trở LDR (`PA4`).<br>- Phát giọng nói cảnh báo từ Flash qua PWM `TIM1` (`PE9`) (Ex 8.1 $\div$ 8.6). |
-| **09** | **Lưu trữ Tệp tin trên Thẻ nhớ SD (FatFS) & Quản lý Kho Git** | - Giao diện thẻ nhớ SD qua chuẩn SPI, cấu trúc sector vật lý.<br>- Middleware hệ thống tập tin FatFS (File Allocation Table FAT32).<br>- Quản lý phiên bản mã nguồn nhúng bằng Git (Commit, Branch, Merge). | - Ghép nối thẻ MicroSD qua `SPI2` (`PB12..PB15`).<br>- Lập trình tạo và ghi nối tệp tin nhật ký `alarm_log.csv`.<br>- Duyệt danh sách tệp tin và truyền nội dung lên PC (Ex 9.1 $\div$ 9.4). |
-| **10** | **Truyền thông Không dây Bluetooth Low Energy với Smartphone** | - Kiến trúc giao thức vô tuyến BLE 2.4GHz: GAP (Central/Peripheral) và GATT (Server/Client, Services, Characteristics, UUID 128-bit).<br>- Tối ưu hóa năng lượng tiêu thụ (Low Power) cho thiết bị chạy pin. | - Ghép nối module BLE (HC-08/HM-10) qua `USART3` (`PB10, PB11`).<br>- Nhận lệnh từ ứng dụng Smartphone điều khiển đóng mở cổng.<br>- Báo cáo thông số môi trường không dây lên điện thoại (Ex 10.1 $\div$ 10.4). |
-| **11** | **Máy chủ Web Nhúng (Embedded Web Server) qua Wi-Fi** | - Chồng giao thức mạng TCP/IP cho hệ thống nhúng, cổng Socket Port 80.<br>- Định dạng bản tin HTTP GET Request và HTTP 200 OK Response.<br>- Tập lệnh điều khiển AT Commands của module Wi-Fi ESP8266. | - Ghép nối ESP8266 qua `USART6` (`PC6, PC7`) tại 115200 bps.<br>- Tự động đăng nhập Wi-Fi, khởi tạo TCP Web Server lắng nghe cổng 80.<br>- Phục vụ trang HTML Dashboard giám sát và điều khiển (Ex 11.1 $\div$ 11.4). |
-| **12** | **Hướng dẫn Thiết kế & Hiện thực hóa Dự án Hệ thống Nhúng** | - Quy trình 10 bước thiết kế sản phẩm nhúng chuyên nghiệp.<br>- Tính toán công suất nguồn cấp (Power Budget), mạch lọc gợn sóng.<br>- Ma trận kiểm thử (Test Matrix) và quy chuẩn viết tài liệu kỹ thuật. | - Tích hợp toàn diện Hệ thống Nhà Thông minh Đa Năng trên STM32F407.<br>- Đo kiểm dạng sóng thực tế trên Logic Analyzer / Oscilloscope.<br>- Báo cáo, phản biện và nghiệm thu sản phẩm Capstone (Ex 12.1 $\div$ 12.10). |
+- **Kiến thức:**
+  - Trang bị kiến thức chuyên sâu về nguyên lý phần cứng, sơ đồ mạch nguyên lý (Schematic) và kỹ thuật ghép nối thiết bị ngoại vi trên vi điều khiển ARM Cortex-M4 (STM32F407).
+  - Hiểu rõ bản chất vật lý, thanh ghi điều khiển và giản đồ thời gian của các khối ngoại vi: ADC 12-bit, Timer/PWM, ngắt NVIC/EXTI, RTC, UART/RS-232/RS-485, $I^2C$, 1-Wire, SPI, FatFS, BLE và Wi-Fi TCP/HTTP.
+  - Nắm vững tư duy thiết kế phần mềm nhúng hiện đại: lập trình không chặn (Non-blocking), máy trạng thái hữu hạn (FSM), mô-đun hóa chuẩn công nghiệp (MISRA-C) và quy trình phát triển dự án V-Model.
+- **Kỹ năng:**
+  - Tính toán linh kiện và thiết kế mạch giao tiếp ngoại vi an toàn (trở hạn dòng, trở kéo lên $R_p$, đệm transistor, cách ly quang Optocoupler, diode dập xung ngược, mạch lọc RC, nguồn đa tầng).
+  - Lập trình thành thạo driver và tích hợp hệ thống đa ngoại vi trên STM32CubeIDE (STM32 HAL và thao tác thanh ghi), quản lý phiên bản mã nguồn bằng Git.
+  - Sử dụng thành thạo thiết bị đo kiểm (Oscilloscope, Logic Analyzer) để bắt và giải mã dạng sóng truyền thông thực tế, chẩn đoán và khắc phục sự cố phần cứng/phần mềm.
+  - Làm việc nhóm hiệu quả, tra cứu Datasheet/Reference Manual và bảo vệ đồ án sản phẩm nhúng hoàn chỉnh.
+- **Mức tự chủ và trách nhiệm:**
+  - Có ý thức tự học, tự nghiên cứu, cập nhật công nghệ vi điều khiển và giao tiếp ngoại vi công nghiệp mới.
+  - Tuân thủ nghiêm ngặt quy định an toàn điện áp (3.3V/5V/12V), kỷ luật phòng thí nghiệm và đạo đức kỹ thuật.
+  - Có tinh thần hợp tác, chủ động và chịu trách nhiệm cá nhân trong thực hiện đồ án nhóm.
 
 ---
 
-## V. HỆ THỐNG ĐÁNH GIÁ KẾT HỢP LÝ THUYẾT VÀ THỰC HÀNH
-1. **Đánh giá Thao tác Thực hành & Đo kiểm Lab tại lớp (30%):** Kiểm tra kỹ năng đấu nối mạch, nạp code, bắt sóng giải mã trên Logic Analyzer / Oscilloscope theo từng buổi.
-2. **Kiểm tra Lý thuyết & Thiết kế Mạch Ngoại vi Giữa kỳ (20%):** Đề thi 60 phút: Tính toán mạch ghép nối, phân tích thanh ghi ngoại vi, giản đồ thời gian các chuẩn bus UART, I2C, SPI, 1-Wire.
-3. **Đồ án Đỉnh cao Capstone theo Nhóm (20%):** Chế tạo sản phẩm nhúng hoàn chỉnh, sơ đồ nguyên lý chuẩn Altium/KiCad, mã nguồn mô-đun hóa, báo cáo kỹ thuật.
-4. **Thi Thực hành Lập trình & Debug Cuối kỳ trên STM32F407 (30%):** Đề thi 90 phút tại phòng máy: Cấu hình và lập trình điều khiển một tổ hợp ngoại vi mới trực tiếp trước hội đồng giám khảo.
+## IV. CHUẨN ĐẦU RA HỌC PHẦN (CLO) & MA TRẬN PLO (MỤC 10 & 11)
+
+### 1. Chuẩn đầu ra học phần (CLO) và chỉ báo PI thuộc PLO
+| CLO | Mô tả Chuẩn đầu ra học phần | Mức năng lực | Chỉ số PI | Mức PLO |
+| :---: | :--- | :---: | :---: | :---: |
+| **CLO1** | Phân tích được cơ sở lý thuyết, cấu trúc thanh ghi và giản đồ thời gian của các chuẩn giao tiếp ngoại vi (UART/RS-485, $I^2C$, 1-Wire, SPI), khối ADC, Timer/PWM, ngắt NVIC/EXTI, lưu trữ FatFS và truyền thông không dây BLE/Wi-Fi trên STM32F407. | Kiến thức (Hiểu) | **PI1.2** | **PLO1 (I)** |
+| **CLO2** | Tính toán linh kiện và thiết kế được sơ đồ mạch nguyên lý ghép nối ngoại vi an toàn (mạch lọc RC, đệm công suất, cách ly quang, cầu 2 Relay, mạch nguồn đa tầng) đáp ứng yêu cầu kỹ thuật của hệ thống nhúng. | Kỹ năng (Tự thực hiện) | **PI3.2** | **PLO3 (R)** |
+| **CLO3** | Lập trình điều khiển, mô-đun hóa mã nguồn (FSM, Non-blocking, MISRA-C) và tích hợp vận hành hệ thống đa ngoại vi (LCD, OLED, DS18B20, động cơ DC, PWM Audio, thẻ nhớ SD, BLE, Web Server Wi-Fi) kèm đo kiểm tín hiệu thực tế. | Kỹ năng (Tự thực hiện) | **PI6.2** | **PLO6 (M,A)** |
+| **CLO4** | Thu thập, đọc hiểu hiệu quả tài liệu kỹ thuật (Datasheet, STM32F407 Reference Manual), sử dụng công cụ quản lý mã nguồn Git và hợp tác nhóm để hoàn thiện, báo cáo đồ án học phần. | Kỹ năng (Tự thực hiện) | **PI9.1** | **PLO9 (R)** |
+
+---
+
+## V. CẤU TRÚC & LỊCH TRÌNH GIẢNG DẠY 15 TUẦN — 45 TIẾT (MỤC 12 & 13)
+
+Học phần được tổ chức giảng dạy trong **15 tuần: 1 buổi/tuần, 3 tiết/buổi** theo mô hình lớp học tích hợp Studio (**Tổng 45 tiết trên lớp: 20 LT + 8 BT + 11 TH + 6 PBL** và **90 tiết tự học**).
+
+| Tuần | Nội dung chi tiết (Ánh xạ 12 Chương Giáo trình STM32F407 / ARM) | Số tiết (LT-BT-TH-PBL) | Hoạt động thực hành & Đo kiểm | CLO |
+| :---: | :--- | :---: | :--- | :---: |
+| **1** | **Chương 1:** Tổng quan hệ thống nhúng & Dự án trục Smart Home (Cortex-M4 168 MHz, RCC, GPIO Push-Pull/Open-Drain, mạch LED/nút, IDR/BSRR, Flash ART, Code 1.1–1.5) | `2-0-1-0` | Lab 01: Lắp mạch Gas/Nhiệt/LED, đo độ trễ $\Delta t$ bằng Oscilloscope | CLO1, CLO2 |
+| **2** | **Chương 2:** Truyền thông nối tiếp UART nâng cao & Giao tiếp PC (NRZ 8N1, Oversampling 16x, `USART_BRR` APB1 42 MHz, cờ lỗi PE/FE/NE/ORE, TTL/RS-232/RS-485, Ex 2.1–2.5) | `1-1-1-0` | Lab 02: Command Parser `USART2`, giải mã khung UART bằng PulseView | CLO1, CLO3 |
+| **3** | **Chương 3:** Quản lý thời gian không chặn & Đo tín hiệu tương tự ADC (SAR ADC 12-bit, LM35, MQ-2, lọc RC Anti-aliasing, Moving Average N=8, `HAL_GetTick()`, Buzzer Ex 3.1–3.5) | `1-1-1-0` | Lab 03: Lọc RC + lọc số ADC1, đo sóng trước/sau lọc RC | CLO1, CLO2, CLO3 |
+| **4** | **Chương 4:** Máy trạng thái hữu hạn (FSM), Bàn phím ma trận $4\times 4$ & RTC (Moore/Mealy, quét ma trận `PE7..PE14`, chống Ghosting, LSE 32.768 kHz, BCD, `VBAT`, Ex 4.1–4.4) | `1-1-1-0` | Lab 04: FSM 4 trạng thái PIN + RTC Timestamp, bắt xung quét phím | CLO1, CLO2, CLO3 |
+| **5** | **Chương 5:** Mô-đun hóa mã nguồn phần mềm nhúng chuẩn công nghiệp (Kiến trúc 4 tầng, vòng đời GCC, Header Guards, `static`/`extern`, RAM Map, MISRA-C:2012, 6 mô-đun Smart Home) | `1-1-1-0` | Lab 05: Refactor 6 cặp `.h/.c`, Clean `main.c`, build 0 Warnings | CLO3, CLO4 |
+| **6** | **Chương 6 (P1):** Màn hình LCD 16×2 qua Bus song song 4-bit & Bus $I^2C$ (HD44780, chuẩn $I^2C$ Open-Drain, tính $R_p = 4.7\text{k}\Omega$, ACK/NACK, PCF8574 `0x27`, gỡ kẹt bus, Ex 6.1–6.3) | `2-0-1-0` | Lab 06: Driver `i2c_lcd.c`, giải mã gói `0x27 + ACK` trên LA | CLO1, CLO2, CLO3 |
+| **7** | **Chương 6 (P2):** Chuẩn giao tiếp 1-Wire & Cảm biến nhiệt độ số DS18B20 (Bus 1 dây DQ + $4.7\text{k}\Omega$, định thời $\mu s$ DWT, Reset 480 $\mu s$/Presence 120 $\mu s$, ROM 64-bit, `PB12`) | `2-0-1-0` | Lab 07: Driver DS18B20 12-bit, bắt xung Reset/Presence Oscilloscope | CLO1, CLO2, CLO3 |
+| **8** | **Chương 6 (P3):** Chuẩn giao tiếp đồng bộ SPI & Màn hình đồ họa OLED SSD1306 (SPI 4 dây, CPOL/CPHA, Frame Buffer 1024B, đồ thị nhiệt độ, so sánh 4 bus vi mạch, Ex 6.4–6.5) | `1-1-1-0` | Lab 08: OLED SPI1 10.5 Mbps, vẽ đồ thị DS18B20, đo Frame Latency | CLO1, CLO2, CLO3 |
+| **9** | **Chương 7:** Điều khiển động cơ DC bằng Relay & Cơ chế ngắt NVIC/EXTI (Back-EMF, Diode Flyback, Opto PC817, cầu 2 Relay SPDT, NVIC Stacking 12 clk, `volatile`, EXTI4/EXTI5, Ex 7.1–7.4) | `2-0-1-0` | Lab 09: Cầu Relay + PIR `PC4` + Dừng khẩn `PC5` Prio 0, đo Latency | CLO1, CLO2, CLO3 |
+| **10** | **Chương 8 (P1):** Khối Timer nâng cao, Băm xung PWM & Hồi tiếp âm (`TIM4` 84 MHz, tính `PSC/ARR/CCR`, hiệu suất PWM, trở LED RGB độc lập, cầu LDR `PA4`, vòng kín P, Ex 8.1–8.5) | `1-1-1-0` | Lab 10: Bù sáng tự động RGB theo LDR, đo Duty Cycle Oscilloscope | CLO1, CLO2, CLO3 |
+| **11** | **Chương 8 (P2):** Phát âm thanh thoại bằng PWM tốc độ cao & Mạch lọc RC (Nyquist 8 kHz, PCM Flash, sóng mang `TIM1` 100 kHz `PE9`, ngắt `TIM6` 125 $\mu s$, lọc RC + tụ chặn 10 $\mu F$, Ex 8.6) | `1-1-1-0` | Lab 11: Phát giọng nói/còi ra loa, đối chiếu 2 kênh trước/sau lọc RC | CLO2, CLO3 |
+| **12** | **Chương 9:** Lưu trữ tệp tin Thẻ nhớ SD (FatFS) & Quản lý kho Git (`SPI2` SD <400 kHz $\to$ 10.5 MHz, FAT32, FatFS ghi nối `alarm_log.csv`, Git CLI & `.gitignore`, Ex 9.1–9.4) | `2-0-0-1` | Lab 12 (PBL): Ghi/đọc `alarm_log.csv` trên Excel, tạo repo Git nhóm | CLO1, CLO3, CLO4 |
+| **13** | **Chương 10:** Truyền thông không dây Bluetooth Low Energy (BLE) (2.4 GHz 40 kênh, GAP/GATT/UUID, Duty Cycling, HC-08 `USART3`, lệnh AT, ngắt RX, Ex 10.1–10.4) | `2-0-0-1` | Lab 13 (PBL): Đóng mở cổng & gửi Telemetry qua BLE Smartphone App | CLO1, CLO3, CLO4 |
+| **14** | **Chương 11:** Máy chủ Web nhúng (Embedded Web Server) qua Wi-Fi & HTTP (TCP/IP, 3-Way Handshake, HTTP GET/200 OK, nguồn RF 300 mA AMS1117, ESP8266 `USART6`, HTML Dashboard, Ex 11.1–11.4) | `1-1-0-1` | Lab 14 (PBL): Web Server cổng 80 điều khiển đèn qua Chrome LAN | CLO1, CLO2, CLO3, CLO4 |
+| **15** | **Chương 12:** Tích hợp hệ thống nhúng Capstone Project & Nghiệm thu đồ án (V-Model 10 bước, Power Budget 3 tầng nguồn, Master Pinout 10 ngoại vi, Ma trận TC-01..10, Ex 12.1–12.10) | `0-0-0-3` | Lab 15 (PBL): Bảo vệ đồ án nhóm, đo sóng trực tiếp trước Hội đồng | CLO2, CLO3, CLO4 |
+| **Tổng** | **15 tuần — 12 Chương giáo trình + 15 Bài Lab Studio** | **`45` (`20-8-11-6`)** | **Tự học: `90` tiết** | **CLO1–CLO4** |
+
+---
+
+## VI. KẾ HOẠCH ĐÁNH GIÁ & TÀI LIỆU HỌC TẬP (MỤC 15 & 16)
+
+### 1. Kế hoạch đánh giá học phần (Theo mẫu ĐH SPKT - ĐHĐN)
+| Thành phần đánh giá | Bài đánh giá | CLO | Thời điểm | Phương pháp | Tiêu chí | Trọng số |
+| :--- | :--- | :---: | :---: | :--- | :---: | :---: |
+| **Đánh giá quá trình** | Bài tập cá nhân (tính toán mạch & thực hành buổi học) | CLO1 | Cuối các buổi học | Đánh giá bài tập | Tiêu chí 1 | **20%** |
+| **Đồ án học phần (PBL)** | Sản phẩm hệ thống nhúng tích hợp đa ngoại vi STM32F407 | CLO2, CLO3, CLO4 | Tuần 15 | Báo cáo & vận hành sản phẩm | Tiêu chí 2 | **30%** |
+| **Đánh giá cuối kỳ** | Bài thi kết thúc học phần | CLO1, CLO2, CLO3 | Tuần thi | Bài thi tự luận / trắc nghiệm | Theo đề thi | **50%** |
+
+### 2. Tài liệu học tập
+- **Sách, giáo trình chính:**
+  1. Giáo trình: *Kỹ thuật điều khiển thiết bị ngoại vi trên nền STM32F407 (12 Chương & 15 Bài thí nghiệm Thực hành)*, Bộ môn Điện tử Viễn thông, Khoa Điện - Điện tử, Trường Đại học Sư phạm Kỹ thuật - ĐHĐN, 2026.
+  2. Ariel Lutenberg, Pablo Gomez, Eric Pernia, *A Beginner's Guide to Designing Embedded System Applications on Arm Cortex-M Microcontrollers*, Arm Education Media, 2022.
+  3. Nguyễn Văn Minh Trí, *Ghép nối & Điều khiển thiết bị ngoại vi*, NXB Khoa học và Kỹ thuật, 2008.
+- **Tài liệu tham khảo:**
+  4. STMicroelectronics, *RM0090 Reference Manual (STM32F407)* & *STM32F407VGT6 Datasheet*.
+  5. Bài giảng: *Kỹ thuật Thực hành Vi điều khiển và Ứng dụng*; *Kỹ thuật Vi điều khiển*, Trường Đại học Sư phạm Kỹ thuật - ĐHĐN.
+
+### 3. Tệp Word chính thức nộp Khoa / Bộ môn
+- [5505405 LT Điều khiển thiết bị ngoại vi.docx](file:///d:/tam/stm32f4/GNNV/5505405%20LT%20%C4%90i%E1%BB%81u%20khi%E1%BB%83n%20thi%E1%BA%BFt%20b%E1%BB%8B%20ngo%E1%BA%A1i%20vi.docx)
