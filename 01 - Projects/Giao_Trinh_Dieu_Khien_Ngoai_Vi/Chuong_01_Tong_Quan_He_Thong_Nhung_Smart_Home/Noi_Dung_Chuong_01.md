@@ -51,24 +51,13 @@ Từ $f_{SYSCLK}$, hệ thống phân phối xung nhịp xuống các bus ngoạ
 
 Mỗi chân I/O đa dụng (*General-Purpose Input/Output — GPIO*) của STM32F407VET6 được cấu thành từ hai nhánh mạch bán dẫn độc lập (nhánh ngõ vào và nhánh ngõ ra) cùng mạch bảo vệ tĩnh điện ESD, như minh họa trên **Hình 1.1**.
 
-```
-                                           +VDD (3.3V)
-                                                |
-                                            +---+---+
-                           Diode bảo vệ ->  |  (D1) |   [R_PU ~ 40kΩ] (Công tắc Pull-up nội)
-                                            |   ^   |         |
-                                            |   |   |    +----+
-  Chân vật lý GPIO <========================+===+===+====+====+=====> [PMOS] --- +VDD
-  (I/O Pin)                                 |   |        |    |          |
-                                            |  (D2)   [R_PD]  |      [Output Control] <--- ODR / BSRR
-                                            |   ^     ~40kΩ   |          |
-                                            +---+---+    |    +=====> [NMOS] --- VSS (GND)
-                                                |       VSS
-                                               VSS            |
-                                                              +-----> [Schmitt Trigger] ---> Thanh ghi IDR
-                                                              +-----> [Ngõ vào Analog]  ---> Khối ADC / DAC
-```
-*Hình 1.1: Sơ đồ khối cấu trúc phần cứng bên trong một chân GPIO của STM32F407.*
+<div align="center">
+
+![Cấu trúc phần cứng bên trong một chân GPIO của STM32F407VET6](images/fig_01_01_gpio_internal.png)
+
+*Hình 1.1: Sơ đồ khối cấu trúc phần cứng bên trong một chân GPIO của STM32F407VET6.*
+
+</div>
 
 Từ cấu trúc trên **Hình 1.1**, cần nắm vững bản chất điện tử của 4 chế độ làm việc cơ bản:
 1. **Ngõ ra đẩy – kéo (*Output Push-Pull*):** Cả transistor PMOS (kéo lên $V_{DD}$) và NMOS (kéo xuống $V_{SS}$) đều hoạt động luân phiên. Khi xuất mức `1`, PMOS dẫn đưa chân lên $3.3\text{ V}$ (cấp dòng — *Source*); khi xuất mức `0`, NMOS dẫn kéo chân xuống $0\text{ V}$ (hút dòng — *Sink*). Dùng cho LED, điều khiển Relay, bus SPI, chân `TX` của UART.
@@ -120,26 +109,13 @@ Trong quy trình thiết kế hệ thống nhúng chuyên nghiệp (*Top-Down Em
 
 Xuyên suốt 12 chương của học phần **Kỹ thuật điều khiển thiết bị ngoại vi**, sinh viên sẽ từng bước xây dựng hoàn chỉnh một sản phẩm mẫu duy nhất: **Hệ thống Giám sát, Điều khiển và Báo động Nhà Thông minh (*Smart Home System*)**. Thay vì làm các bài thí nghiệm rời rạc, mỗi chương sẽ bổ sung thêm một phân hệ ngoại vi mới vào chung một bo mạch trung tâm **STM32F407VET6**, tạo thành kiến trúc tổng thể như trên **Hình 1.2**.
 
-```
-                   +----------------------------------------------------+
-                   |     PHÂN HỆ CẢM BIẾN & NGÕ VÀO (INPUT BLOCK)       |
-                   |  - Ch.1: Cảm biến số Gas, Quá nhiệt, Nút K0/K1     |
-                   |  - Ch.3: ADC 4 kênh (Biến trở, LM35, MQ-2, LDR)    |
-                   |  - Ch.4: Bàn phím Ma trận 4x4 & Đồng hồ RTC        |
-                   |  - Ch.7: Cảm biến chuyển động PIR & Nút Dừng khẩn  |
-                   +-------------------------+--------------------------+
-                                             | (GPIO / ADC / EXTI)
-                                             v
-  +-----------------------------+   +-------------------+   +------------------------------+
-  | PHÂN HỆ GIAO TIẾP & LƯU TRỮ |<->|  VI ĐIỀU KHIỂN    |-->|  PHÂN HỆ CHẤP HÀNH & HIỂN THỊ|
-  | - Ch.2: PC Console (USART1) |   |   TRUNG TÂM       |   | - Ch.1: LED trạng thái & Còi |
-  | - Ch.9: Thẻ MicroSD (SDIO)  |   |  STM32F407VET6    |   | - Ch.6: LCD I2C, DS18B20,    |
-  | - Ch.10: Bluetooth (USART3) |   |  (Kit STM32 F4VE) |   |         OLED SPI2            |
-  | - Ch.11: Wi-Fi Web (USART6) |   |  168 MHz / 512KB  |   | - Ch.7: Động cơ DC 2-Relay   |
-  +-----------------------------+   +-------------------+   | - Ch.8: LED RGB & Audio PWM  |
-                                                            +------------------------------+
-```
-*Hình 1.2: Sơ đồ khối kiến trúc tổng thể Dự án trục Smart Home xuyên suốt 12 chương.*
+<div align="center">
+
+![Kiến trúc tổng thể Dự án trục Smart Home xuyên suốt 12 chương trên kit STM32 F4VE](images/fig_01_02_smarthome_12ch_arch.png)
+
+*Hình 1.2: Sơ đồ khối kiến trúc tổng thể Dự án trục Smart Home xuyên suốt 12 chương trên kit STM32 F4VE.*
+
+</div>
 
 Từ kiến trúc trên **Hình 1.2**, ta lập bảng quy hoạch tổng thể các chuẩn ngoại vi sẽ sử dụng qua từng chương (**Bảng 1.3**). Bảng quy hoạch này là cơ sở quan trọng để ngay từ Chương 1, ta không gán nhầm các nút bấm hay LED đơn giản vào những cụm chân đặc biệt có chức năng phần cứng cố định cho các chương sau (như cụm `ADC1`, khe thẻ `SDIO`, cổng `USART1/3/6`, bus `I2C1` hay `SPI2`).
 
@@ -170,23 +146,13 @@ Trong phạm vi Chương 1, ta xây dựng **Phiên bản 1 của Hệ thống B
 
 Luồng xử lý dữ liệu từ khối đầu vào qua lõi thuật toán đến các khối chỉ thị/chấp hành được mô tả trực quan trên **Hình 1.3**.
 
-```
-   KHỐI TÍN HIỆU ĐẦU VÀO              KHỐI XỬ LÝ LOGIC (STM32F407VET6)            KHỐI CHỈ THỊ & CHẤP HÀNH
-  +---------------------+          +------------------------------------+          +-----------------------+
-  | Cảm biến Khí Gas    |--------->|  1. Đọc cảm biến: Gas OR OverTemp  |          | Đèn Báo động chính    |
-  | Cảm biến Quá nhiệt  |--------->|     -> Chốt biến alarmState = 1    |--------->| (alarmLed)            |
-  +---------------------+          |                                    |          +-----------------------+
-                                   |  2. Kiểm tra nút giải mã (khi báo):|          | Đèn Báo nhập sai mã   |
-  +---------------------+          |     - (A AND B): Xóa báo động &    |--------->| (incorrectCodeLed)    |
-  | Nút nhấn giải mã A  |--------->|       reset bộ đếm lỗi = 0         |          +-----------------------+
-  | Nút nhấn giải mã B  |--------->|     - (A XOR B): Bật đèn sai mã,   |          | Đèn Báo khóa hệ thống |
-  +---------------------+          |       tăng incorrectCodeCount++    |--------->| (systemBlockedLed)    |
-                                   |                                    |          +-----------------------+
-                                   |  3. Khóa an toàn (nếu sai >= 5):   |          | Còi Báo động (Tải >   |
-                                   |     -> systemBlocked = 1 (Khóa)    |--------->| 30mA, cần mạch đệm)   |
-                                   +------------------------------------+          +-----------------------+
-```
+<div align="center">
+
+![Sơ đồ khối chức năng và luồng xử lý logic hệ thống báo động Smart Home Phiên bản 1](images/fig_01_03_smarthome_v1_flow.png)
+
 *Hình 1.3: Sơ đồ khối chức năng và luồng xử lý logic hệ thống báo động Smart Home — Phiên bản 1.*
+
+</div>
 
 Từ sơ đồ khối chức năng trên, ta tiến hành kiểm kê toàn bộ **8 đường tín hiệu Vào/Ra (4 Input + 4 Output)** cùng đặc tính điện học và quy tắc vận hành của chúng trong **Bảng 1.4**.
 
@@ -272,20 +238,13 @@ Sau khi đã chốt vị trí chân ở **Bảng 1.6**, ta tiến hành phân t�
 2. **Mạch cảm biến số tích cực mức cao (*Active-HIGH*) cho `PE2` (Gas) và `PE5` (Quá nhiệt):**
    Sử dụng điện trở kéo xuống ngoài $R_{PD} = 10\text{ k}\Omega$ (hoặc bật `GPIO_PULLDOWN` nội) mắc giữa chân tín hiệu và `GND`. Khi cảm biến/công tắc hở, điện trở $R_{PD}$ giữ mức $0\text{ V}$ chống nhiễu trôi nổi; khi cảm biến tác động, tín hiệu $3.3\text{ V}$ đưa thẳng vào chân `PE2`/`PE5` tạo mức logic `1` với dòng rò qua trở kéo xuống chỉ $I_{PD} = 3.3\text{ V} / 10\text{ k}\Omega = 0.33\text{ mA}$.
 
-```
-   (a) MẠCH ACTIVE-LOW (Nút K0, K1 trên bo F4VE)        (b) MẠCH ACTIVE-HIGH (Cảm biến Gas PE2, Nhiệt PE5)
+<div align="center">
 
-                 +3.3V (Nội MCU)                                       +3.3V (Header J2)
-                   |                                                     |
-                 [R_PU ≈ 40kΩ] (Bật Pull-up nội)                       o/ o  Cảm biến / Công tắc
-                   |                                                     |
-   PE4 / PE3 ------+---------o/ o-------- GND            PE2 / PE5 ------+------------> Chân GPIO Input
-                   |        Nút K0 / K1                                  |
-                   v                                                   [R_PD = 10kΩ]
-              Vào Schmitt Trigger                                        |
-              (Nhấn = 0, Nhả = 1)                                       GND (Tác động = 1, Nghỉ = 0)
-```
+![Sơ đồ nguyên lý hai cấu hình ngõ vào số Active-LOW và Active-HIGH trên kit STM32 F4VE](images/fig_01_04_input_active_low_high.png)
+
 *Hình 1.4: Sơ đồ nguyên lý hai cấu hình ngõ vào số Active-LOW (a) và Active-HIGH (b) trên kit STM32 F4VE.*
+
+</div>
 
 ---
 
@@ -299,20 +258,13 @@ Trên bo mạch hệ thống, hai đèn LED hàn sẵn và đèn LED mở rộng
 - **Chế độ hút dòng (*Current Sink — Active-LOW*)** áp dụng cho hai đèn LED `D1` (`PA6`) và `D3` (`PA7`) hàn sẵn trên bo STM32 F4VE: cực Anode nối lên nguồn $+3.3\text{ V}$ qua điện trở hạn dòng, cực Cathode nối về chân MCU. Khi chân xuất mức `0` (`GPIO_PIN_RESET`), transistor NMOS bên trong dẫn kéo chân về $0\text{ V}$, dòng điện chảy từ nguồn $3.3\text{ V}$ qua LED đi vào chân MCU làm đèn sáng. Chế độ *Sink* thường được ưa chuộng trên PCB công nghiệp vì transistor NMOS có nội trở dẫn $R_{DS(on)}$ nhỏ hơn PMOS, chịu dòng tốt hơn và giảm sụt áp.
 - **Chế độ cấp dòng (*Current Source — Active-HIGH*)** áp dụng cho LED báo khóa hệ thống ngoài trên chân `PD12` (Header `J3` chân 43): chân MCU nối qua điện trở hạn dòng $R_{LED}$ vào cực Anode LED, cực Cathode nối `GND`. Khi xuất mức `1`, đèn sáng.
 
-```
-   (a) CHẾ ĐỘ SINK — ACTIVE-LOW (LED D1, D3 trên bo F4VE)    (b) CHẾ ĐỘ SOURCE — ACTIVE-HIGH (LED ngoài PD12)
+<div align="center">
 
-            +3.3V                                                 STM32F407VET6
-              |                                                  +---------------+
-            [R_onboard]                                          |  PD12 (J3-43) |---[ R_LED = 330Ω ]--->|---+ (Anode)
-              |                                                  |               |                     LED   |
-             ---  LED D1 / D3                                    |  GND          |---------------------------+ (Cathode)
-              v                                                  +---------------+
-              |                                                    (Xuất mức 1 = Sáng, mức 0 = Tắt)
-   PA6 / PA7 -+---> Vào transistor NMOS của MCU
-   (Xuất mức 0 = Sáng, mức 1 = Tắt)
-```
+![So sánh nguyên lý lái LED chế độ Sink Active-LOW và Source Active-HIGH](images/fig_01_05_led_sink_source.png)
+
 *Hình 1.5: So sánh nguyên lý lái LED chế độ Sink Active-LOW (a) và Source Active-HIGH (b).*
+
+</div>
 
 **Công thức tính điện trở hạn dòng cho LED:**
 
@@ -329,24 +281,13 @@ Trong đó: $V_{DD} = 3.3\text{ V}$ là điện áp nguồn logic; $V_F$ là đi
 
 Như đã chỉ ra trong bảng đặc tả **Bảng 1.4**, còi báo động Piezo Buzzer tích cực ($5\text{ V}$) tiêu thụ dòng khoảng $30 \div 50\text{ mA}$, vượt quá giới hạn dòng liên tục an toàn của chân GPIO STM32 ($25\text{ mA}$), đồng thời có thành phần cuộn cảm gây gai áp ngược khi ngắt. Do đó, bắt buộc bố trí **mạch đệm công tắc Transistor NPN (`2N2222` hoặc `C1815`)** kèm **Diode dập xung ngược (`1N4007` / `1N4148`)** mắc song song ngược cực tính với còi trên chân `PE6` (**Hình 1.6**).
 
-```
-                                   +5V (Nguồn tải còi)
-                                        |
-                                        +----------------+
-                                        |                |
-                                       ---  Diode       [+]  Còi Báo Động
-                                  1N4007^   Dập xung  [BUZZER] (Active 5V, 40mA)
-                                        |                |
-                                        +----------------+
-                                        | Collector (C)
-                                    +-------+
-        STM32F407VET6               |  NPN  |
-        PE6 (J2-15) ----[R_B=1kΩ]---|B 2N2222|
-                                    +-------+
-                                        | Emitter (E)
-                                       GND (Nối chung Mass với STM32)
-```
+<div align="center">
+
+![Mạch đệm công suất Transistor NPN chế độ khóa bão hòa điều khiển còi Buzzer trên chân PE6](images/fig_01_06_buzzer_npn_driver.png)
+
 *Hình 1.6: Mạch đệm công suất Transistor NPN chế độ khóa bão hòa điều khiển còi Buzzer trên chân `PE6`.*
+
+</div>
 
 Để Transistor mở hoàn toàn ở **chế độ bão hòa (*Saturation*)** ($V_{CE(sat)} \approx 0.2\text{ V}$, tổn hao nhiệt tối thiểu), dòng kích cực nền $I_B$ phải thỏa mãn điều kiện quá kích (hệ số an toàn $k = 5 \div 10$):
 
