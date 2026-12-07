@@ -1,6 +1,6 @@
 # Lịch Sử Hoạt Động Hệ Thống (System Log)
 
-## [2026-11-15] setup | Khởi tạo hệ thống Second Brain và chuẩn bị biên soạn giáo trình Điều khiển Thiết bị Ngoại vi
+## [2026-11-15] setup | Khởi tạo hệ thống Second Brain và chuẩn bị biên soạn giáo trình Kỹ thuật điều khiển thiết bị ngoại vi
 - Khởi tạo kiến trúc 3 lớp (Inbox, Knowledge, CLAUDE.md)
 - Khởi tạo 6 bộ kỹ năng (Skills) cốt lõi
 - Xây dựng đề cương chi tiết học phần và khung giáo trình 11 chương

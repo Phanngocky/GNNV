@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 07: CHUẨN GIAO TIẾP 1-WIRE VÀ CẢM BIẾN NHIỆT ĐỘ SỐ CHÍNH XÁC CAO DS18B20
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết giản đồ xung micro-giây $\rightarrow$ Cấu hình DWT $\rightarrow$ Lập trình Driver $\rightarrow$ Bắt sóng Oscilloscope)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Chuẩn 1-Wire), CLO 2 (Mạch trở kéo 4.7k), CLO 3 (Lập trình DWT delay & Scratchpad), CLO 5 (Bắt sóng micro-giây)  
 **Căn cứ giáo trình:** *ARM Education - Mở rộng chuyên sâu Chương 6: Advanced Serial Protocols (1-Wire Interface)*

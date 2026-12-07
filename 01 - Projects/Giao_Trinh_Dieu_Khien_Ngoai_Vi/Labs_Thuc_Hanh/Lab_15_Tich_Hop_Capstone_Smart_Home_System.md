@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 15: TÍCH HỢP HỆ THỐNG NHÚNG CAPSTONE PROJECT - HỆ THỐNG NHÀ THÔNG MINH ĐA NGOẠI VI TRÊN STM32F407
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Nghiệm thu Đồ án Capstone & Báo cáo Phản biện)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 $\div$ CLO 6 (Đánh giá toàn diện kiến thức, thiết kế phần cứng, lập trình hệ thống, đo kiểm, làm việc nhóm và đạo đức nghề nghiệp)  
 **Căn cứ giáo trình:** *ARM Education - Chương 12: Design and Implementation of an Embedded System (Ex 12.1 $\div$ 12.10)*

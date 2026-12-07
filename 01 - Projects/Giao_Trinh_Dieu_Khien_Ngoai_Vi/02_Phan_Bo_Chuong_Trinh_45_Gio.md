@@ -1,5 +1,5 @@
 # PHÂN TÍCH LỘ TRÌNH VÀ PHÂN BỔ CHƯƠNG TRÌNH HỌC PHẦN (45 GIỜ)
-## ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI & GHÉP NỐI HỆ THỐNG NHÚNG (STM32F407)
+## KỸ THUẬT ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI (STM32F407)
 **Căn cứ tài liệu gốc:**  
 1. *Beg.GuidetoDesigingEmbeddedSystems_ch1-6_textbook.pdf* (Chương 1 - 6)  
 2. *Beg.GuidetoDesigingEmbeddedSystems_ch7-12_textbook.pdf* (Chương 7 - 12)  

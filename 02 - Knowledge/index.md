@@ -19,7 +19,7 @@ Chào mừng bạn đến với Second Brain - Hệ thống Quản trị Tri th�
 - [[mang-can-bus]] - Mạng truyền thông tin cậy trong môi trường công nghiệp
 
 ## 3. Tổng Hợp & Đề Cương (Synthesis)
-- [[khung-chuong-trinh-gnnv]] - Đề cương chi tiết học phần Điều khiển Thiết bị Ngoại vi
+- [[khung-chuong-trinh-gnnv]] - Đề cương chi tiết học phần Kỹ thuật điều khiển thiết bị ngoại vi
 - [[phan-bo-chuong-trinh-45-gio]] - Phân bổ chi tiết 15 buổi (45 giờ) tích hợp lý thuyết & thực hành Studio
 - [[he-thong-15-bai-lab-thuc-hanh]] - Trọn bộ 15 Bài Thí nghiệm Thực hành (Lab Manual) trên STM32F407
 - [[ngan-hang-cau-hoi-thi-kthp]] - Ngân hàng 120 câu hỏi trắc nghiệm & 15 bài toán thiết kế mạch ngoại vi

@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 09: ĐIỀU KHIỂN ĐỘNG CƠ DC ĐẢO CHIỀU QUA RELAY VÀ CƠ CHẾ NGẮT NGOÀI EXTI (NVIC)
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết mạch cảm kháng $\rightarrow$ Cấu hình NVIC $\rightarrow$ Lập trình ISR $\rightarrow$ Đo kiểm bắt ngắt)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Kiến trúc NVIC Cortex-M4), CLO 2 (Mạch Relay & Diode dập xung), CLO 3 (Lập trình ISR & Biến volatile), CLO 5 (Đo kiểm xung ngắt)  
 **Căn cứ giáo trình:** *ARM Education - Chương 7: Direct Current Motors and Interrupts (Ex 7.1 $\div$ 7.4)*

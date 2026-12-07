@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 08: CHUẨN GIAO TIẾP ĐỒNG BỘ SPI VÀ MÀN HÌNH ĐỒ HỌA OLED (SSD1306)
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết SPI 4 Modes $\rightarrow$ Frame Buffer $\rightarrow$ Lập trình Đồ họa $\rightarrow$ Bắt sóng Logic)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Giao thức SPI), CLO 2 (Mạch SPI & OLED), CLO 3 (Lập trình SPI Driver & Frame Buffer), CLO 5 (Bắt sóng SPI MHz)  
 **Căn cứ giáo trình:** *ARM Education - Chương 6: Graphical Displays and SPI Bus (Ex 6.4 $\div$ 6.5)*

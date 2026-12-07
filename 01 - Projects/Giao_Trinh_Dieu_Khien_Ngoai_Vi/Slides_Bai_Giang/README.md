@@ -1,5 +1,5 @@
 # HỆ THỐNG SLIDE BÀI GIẢNG TRÌNH CHIẾU (POWERPOINT .PPTX)
-## HỌC PHẦN: ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI & GHÉP NỐI HỆ THỐNG NHÚNG (STM32F407)
+## HỌC PHẦN: KỸ THUẬT ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI (STM32F407)
 
 **Phong cách thiết kế:** Kỹ thuật Hiện đại 16:9 (Nền sáng chuyên nghiệp, phối màu Xanh navy ARM/STM32 & Cam nhấn)  
 **Cấu trúc trình chiếu:** Tích hợp biểu đồ dạng sóng/kiến trúc độ phân giải cao (220 DPI), Sơ đồ nguyên lý (Schematics), Bảng phân bổ chân Master Pinout, Mã nguồn STM32 HAL C, *Under the Hood*, *Case Study công nghiệp* và liên kết bài thực hành Studio.

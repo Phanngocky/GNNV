@@ -1,5 +1,5 @@
 # NGÂN HÀNG CÂU HỎI ÔN TẬP VÀ ĐÁNH GIÁ KẾT THÚC HỌC PHẦN
-## ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI & GHÉP NỐI HỆ THỐNG NHÚNG (STM32F407)
+## KỸ THUẬT ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI (STM32F407)
 **Dành cho:** Sinh viên ngành Kỹ thuật Điện tử - Viễn thông / Kỹ thuật Máy tính / Tự động hóa  
 **Ánh xạ Chuẩn đầu ra:** CLO 1 (Lý thuyết giao thức & thanh ghi), CLO 2 (Thiết kế mạch), CLO 3 (Lập trình driver), CLO 4 (Chuẩn phần mềm & Git), CLO 5 (Đo kiểm)  
 **Căn cứ tài liệu:** *ARM Education - Beginning Guide to Designing Embedded Systems (Chương 1 $\div$ 12)*

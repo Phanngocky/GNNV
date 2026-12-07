@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 02: TRUYỀN THÔNG UART NÂNG CAO VÀ GIAO TIẾP MÁY TÍNH PC
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết giao thức $\rightarrow$ Cấu hình $\rightarrow$ Lập trình $\rightarrow$ Đo kiểm)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Hiểu UART/BRR), CLO 2 (Tính Baudrate APB1), CLO 3 (Lập trình Console), CLO 5 (Bắt dạng sóng Logic Analyzer)  
 **Căn cứ giáo trình:** *ARM Education - Chương 2: Serial Communication (Ex 2.1 $\div$ 2.5)*

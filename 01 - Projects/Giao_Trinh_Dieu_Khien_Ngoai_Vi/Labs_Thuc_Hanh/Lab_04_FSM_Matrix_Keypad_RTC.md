@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 04: MÁY TRẠNG THÁI HỮU HẠN (FSM), BÀN PHÍM MA TRẬN 4x4 VÀ ĐỒNG HỒ THỜI GIAN THỰC (RTC)
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết FSM $\rightarrow$ Quét ma trận $\rightarrow$ Lập trình $\rightarrow$ Đo kiểm)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Mô hình FSM Mealy/Moore), CLO 2 (Mạch ma trận phím), CLO 3 (Lập trình FSM & RTC), CLO 5 (Đo kiểm xung quét)  
 **Căn cứ giáo trình:** *ARM Education - Chương 4: Finite State Machines and Keypads (Ex 4.1 $\div$ 4.4)*

@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 12: LƯU TRỮ HỆ THỐNG TẬP TIN TRÊN THẺ NHỚ SD (FATFS) VÀ QUẢN LÝ MÃ NGUỒN BẰNG GIT
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết SPI SD/FAT32 $\rightarrow$ Cấu hình FatFS $\rightarrow$ Lập trình Logging CSV $\rightarrow$ Thực hành Git CLI)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Kiến trúc FatFS & Sector SD), CLO 2 (Mạch SPI thẻ nhớ), CLO 3 (Lập trình I/O File), CLO 4 (Quản lý dự án với Git)  
 **Căn cứ giáo trình:** *ARM Education - Chương 9: Data Storage and Git Version Control (Ex 9.1 $\div$ 9.4)*

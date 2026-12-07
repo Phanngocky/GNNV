@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 06: MÀN HÌNH KÝ TỰ LCD QUA BUS SONG SONG VÀ BUS NỐI TIẾP I2C (PCF8574)
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết giao thức $\rightarrow$ Mạch điện trở kéo $\rightarrow$ Lập trình Driver $\rightarrow$ Bắt dạng sóng)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Giao thức I2C), CLO 2 (Tính điện trở kéo Rp), CLO 3 (Lập trình I2C Driver), CLO 5 (Phân tích gói tin I2C trên Logic Analyzer)  
 **Căn cứ giáo trình:** *ARM Education - Chương 6: Liquid Crystal Displays and I2C Bus (Ex 6.1 $\div$ 6.3)*

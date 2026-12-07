@@ -1,5 +1,5 @@
 # HỆ THỐNG BÀI THỰC HÀNH THÍ NGHIỆM (LAB MANUAL)
-## ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI & GHÉP NỐI HỆ THỐNG NHÚNG (STM32F407)
+## KỸ THUẬT ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI (STM32F407)
 **Thời lượng:** 45 giờ (15 buổi $\times$ 3 giờ/buổi theo mô hình Studio)  
 **Nền tảng thực hành:** Kit vi điều khiển ARM Cortex-M4 (STM32F407VGT6)  
 **Phần mềm:** STM32CubeIDE, STM32CubeMX, PulseView / Saleae Logic, Oscilloscope  

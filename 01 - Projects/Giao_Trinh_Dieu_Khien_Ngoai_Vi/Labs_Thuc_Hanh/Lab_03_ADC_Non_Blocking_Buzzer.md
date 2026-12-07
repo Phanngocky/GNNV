@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 03: QUẢN LÝ THỜI GIAN KHÔNG CHẶN VÀ THU THẬP TÍN HIỆU CẢM BIẾN ADC
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết chuyển đổi tương tự-số $\rightarrow$ Mạch lọc $\rightarrow$ Lập trình $\rightarrow$ Đo kiểm)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Hiểu SAR ADC), CLO 2 (Tính lượng tử hóa & mạch lọc RC), CLO 3 (Lập trình Non-blocking & Moving Average), CLO 5 (Đo kiểm)  
 **Căn cứ giáo trình:** *ARM Education - Chương 3: Real-Time Clock and Time Management, Analog-to-Digital Conversion (Ex 3.1 $\div$ 3.5)*

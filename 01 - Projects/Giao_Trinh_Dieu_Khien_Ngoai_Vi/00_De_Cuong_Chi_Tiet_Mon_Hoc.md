@@ -1,4 +1,4 @@
-# ĐỀ CƯƠNG CHI TIẾT HỌC PHẦN: ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI
+# ĐỀ CƯƠNG CHI TIẾT HỌC PHẦN: KỸ THUẬT ĐIỀU KHIỂN THIẾT BỊ NGOẠI VI
 ### (MICROCONTROLLER PERIPHERAL INTERFACING & SYSTEM DESIGN)
 **Chuyên ngành đào tạo:** Kỹ thuật Điện tử / Kỹ thuật Điện tử - Viễn thông / Kỹ thuật Cơ điện tử / Tự động hóa  
 **Trình độ đào tạo:** Đại học chính quy  
@@ -17,7 +17,7 @@
   - Đã làm chủ cổng vào/ra GPIO cơ bản (nhấp nháy LED, đọc nút bấm đơn).
   - Đã biết cấu hình Timer cơ bản để tạo trễ và đo thời gian.
   - Đã thực hành truyền thông nối tiếp UART cơ bản (truyền/nhận ký tự và chuỗi đơn giản với máy tính PC).
-- **Học phần "Điều Khiển Thiết Bị Ngoại Vi" (Học phần hiện tại):**
+- **Học phần "Kỹ thuật điều khiển thiết bị ngoại vi" (Học phần hiện tại):**
   - **Mục tiêu tối thượng:** Đưa sinh viên bước vào **thế giới ngoại vi thực tế xung quanh** để tự tay phân tích, thiết kế mạch, lập trình điều khiển và đo kiểm tín hiệu nhằm **xây dựng một hệ thống nhúng hoàn chỉnh**.
   - **Phương pháp luận:** Đi từ **Cơ sở lý thuyết & Mạch điện tử nguyên lý (Schematic) $\rightarrow$ Phân tích thanh ghi & Cấu hình phần cứng STM32F407 $\rightarrow$ Thực hành vận dụng trên mã nguồn chuẩn mực $\rightarrow$ Đo kiểm bắt dạng sóng thực tế trên Logic Analyzer / Oscilloscope**.
   - **Dự án trục xuyên suốt:** Bám sát mô hình **Hệ thống Báo động & Giám sát Nhà Thông minh (Smart Home System)** qua 12 chương của tài liệu ARM Education, nâng cấp và tích hợp toàn diện trên STM32F407.

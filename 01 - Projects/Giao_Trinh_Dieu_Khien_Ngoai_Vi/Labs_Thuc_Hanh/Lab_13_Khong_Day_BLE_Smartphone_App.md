@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 13: TRUYỀN THÔNG KHÔNG DÂY BLUETOOTH LOW ENERGY (BLE) VỚI ĐIỆN THOẠI THÔNG MINH
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết GAP/GATT BLE $\rightarrow$ Cấu hình AT Commands $\rightarrow$ Lập trình Điều khiển $\rightarrow$ Thử nghiệm App Smartphone)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Kiến trúc BLE GAP/GATT), CLO 2 (Mạch BLE & UART3), CLO 3 (Lập trình truyền thông không dây), CLO 5 (Phân tích gói tin BLE)  
 **Căn cứ giáo trình:** *ARM Education - Chương 10: Wireless Bluetooth Low Energy (Ex 10.1 $\div$ 10.4)*

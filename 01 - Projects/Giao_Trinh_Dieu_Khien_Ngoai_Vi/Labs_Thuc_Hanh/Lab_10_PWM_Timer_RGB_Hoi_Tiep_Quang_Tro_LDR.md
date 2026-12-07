@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 10: KHỐI TIMER NÂNG CAO, BĂM XUNG PWM ĐA KÊNH VÀ VÒNG ĐIỀU KHIỂN HỒI TIẾP ÂM
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết Timer PWM $\rightarrow$ Tính toán thanh ghi $\rightarrow$ Lập trình Closed-Loop $\rightarrow$ Đo kiểm Oscilloscope)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Khối Timer & PWM), CLO 2 (Tính PSC, ARR, CCR), CLO 3 (Lập trình điều khiển hồi tiếp kín), CLO 5 (Bắt dạng sóng PWM)  
 **Căn cứ giáo trình:** *ARM Education - Chương 8: Pulse Width Modulation and Negative Feedback (Ex 8.1 $\div$ 8.5)*

@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 05: MÔ-ĐUN HÓA PHẦN MỀM NHÚNG VÀ TỐI ƯU KIẾN TRÚC MÃ NGUỒN CHUẨN CÔNG NGHIỆP
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết kiến trúc $\rightarrow$ Tái cấu trúc mã nguồn $\rightarrow$ Biên dịch $\rightarrow$ Đánh giá MISRA-C)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Kiến trúc phân tầng), CLO 3 (Mô-đun hóa `.h`/`.c`), CLO 4 (Phần mềm nhúng chuẩn công nghiệp)  
 **Căn cứ giáo trình:** *ARM Education - Chương 5: Software Modularity and Architecture*

@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 01: KHỞI ĐỘNG HỆ THỐNG SMART HOME - GPIO NÂNG CAO VÀ FLASH ART ACCELERATOR
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết mạch $\rightarrow$ Cấu hình $\rightarrow$ Lập trình $\rightarrow$ Đo kiểm)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Hiểu Bus Matrix & ART), CLO 2 (Tính mạch LED/Nút), CLO 3 (Lập trình I/O), CLO 5 (Đo kiểm logic)  
 **Căn cứ giáo trình:** *ARM Education - Chương 1: Introduction to Embedded Systems (Code 1.1 $\div$ 1.5)*

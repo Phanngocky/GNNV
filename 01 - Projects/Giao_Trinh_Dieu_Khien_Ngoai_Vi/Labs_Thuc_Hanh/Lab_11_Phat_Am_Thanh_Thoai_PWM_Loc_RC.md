@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 11: PHÁT ÂM THANH THOẠI CẢNH BÁO BẰNG KỸ THUẬT PWM TỐC ĐỘ CAO VÀ MẠCH LỌC TÍCH PHÂN RC
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết điều chế sóng mang $\rightarrow$ Mạch lọc tích phân RC $\rightarrow$ Lập trình nạp mẫu PCM qua Ngắt $\rightarrow$ Đo kiểm âm thanh)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Nguyên lý PWM Audio), CLO 2 (Tính tần số cắt bộ lọc RC), CLO 3 (Lập trình ngắt Timer nạp mẫu PCM), CLO 5 (Phân tích phổ Oscilloscope)  
 **Căn cứ giáo trình:** *ARM Education - Chương 8: Audio Output using PWM (Ex 8.6)*

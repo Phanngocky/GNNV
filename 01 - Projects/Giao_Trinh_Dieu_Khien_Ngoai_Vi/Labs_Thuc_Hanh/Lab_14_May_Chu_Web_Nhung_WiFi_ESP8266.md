@@ -1,5 +1,5 @@
 # BÀI THỰC HÀNH SỐ 14: MÁY CHỦ WEB NHÚNG (EMBEDDED WEB SERVER) QUA KẾT NỐI WI-FI VÀ GIAO THỨC HTTP
-**Học phần:** Điều khiển Thiết bị Ngoại vi & Ghép nối Hệ thống Nhúng (STM32F407)  
+**Học phần:** Kỹ thuật điều khiển thiết bị ngoại vi (STM32F407)  
 **Thời lượng:** 3 tiết (135 phút) | **Mô hình:** Studio (Lý thuyết TCP/IP & HTTP $\rightarrow$ Điều khiển tập lệnh AT $\rightarrow$ Lập trình Web Server $\rightarrow$ Kiểm thử Dashboard)  
 **Chuẩn đầu ra học phần (CLO):** CLO 1 (Mô hình TCP/IP Socket & HTTP), CLO 2 (Mạch Wi-Fi ESP8266 & USART6), CLO 3 (Lập trình Web Server), CLO 5 (Kiểm thử mạng LAN)  
 **Căn cứ giáo trình:** *ARM Education - Chương 11: Wi-Fi and Embedded Web Servers (Ex 11.1 $\div$ 11.4)*
