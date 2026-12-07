@@ -36,3 +36,8 @@
 - Mở rộng chuyên sâu Cơ sở lý thuyết: Toán học băm xung PWM và hiệu suất công suất, vòng điều khiển kín hồi tiếp âm (P controller, error, anti-windup), quang trở LDR & phối màu LED RGB, giải điều chế PWM Audio 100kHz qua lọc tích phân RC (Bode, hàm truyền Laplace, tụ chặn DC); hiện tượng cảm kháng Back-EMF và diode dập xung, mạch cầu 2 Relay SPDT, NVIC 12 clock cycles latency & tail-chaining; cấu trúc vật lý SD SPI và middleware FatFS (bộ đệm 512B); kiến trúc vô tuyến BLE GAP/GATT & Duty cycling tiết kiệm điện; kiến trúc mạng TCP/IP socket cổng 80 & bản tin HTTP/1.1; quy trình kỹ thuật V-Model Capstone 10 bước và thiết kế nguồn 3 tầng
 - Bổ sung hệ thống sơ đồ mạch nguyên lý điện tử (Schematics) chi tiết bằng ASCII art trực quan và bảng phân bổ chân Master Pinout Table không xung đột cho từng chương
 - Đồng bộ mã nguồn và cấu trúc tài liệu lên GitHub kho lưu trữ GNNV
+
+## [2026-12-07] create | Biên soạn & xuất trọn bộ 12 Slide bài giảng PowerPoint (.pptx) cho học phần Điều khiển Ngoại vi (STM32F407)
+- Thiết kế template trình chiếu 16:9 phong cách Kỹ thuật Hiện đại (Nền sáng, Xanh navy ARM/STM32 & Cam nhấn)
+- Vẽ 12 biểu đồ kỹ thuật độ phân giải cao (220 DPI): Cây Clock RCC & ART, Khung UART 8N1, Lọc nhiễu ADC Moving Average, FSM An ninh, Kiến trúc 4 tầng & RAM Map, Giản đồ 1-Wire & I2C, Cắt ngắt NVIC, Dạng sóng PWM RGB & Lọc RC Audio 100 kHz, Phân vùng FAT32 & FatFS, Duty Cycling BLE & Kênh 2.4 GHz, Bắt tay TCP/HTTP, Power Budget 3 tầng Capstone
+- Xuất hoàn chỉnh 12 tệp PowerPoint (106 slide) vào thư mục `01 - Projects/Giao_Trinh_Dieu_Khien_Ngoai_Vi/Slides_Bai_Giang/`, kiểm tra trực quan qua PowerPoint export PNG và đồng bộ lên GitHub
